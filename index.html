@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OBSIDIAN — Мониторинг участка</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Мониторинг участка на засорение</h1>
+    <p class="disclaimer">Это сигнал для проверки на месте, а не доказательство.</p>
+  </header>
+  <main>
+    <div id="map"></div>
+    <section class="controls">
+      <label>Широта <input id="lat" type="number" step="any" /></label>
+      <label>Долгота <input id="lon" type="number" step="any" /></label>
+      <label>Дата проверки <input id="date" type="date" /></label>
+      <button id="run">Проверить участок</button>
+    </section>
+    <section class="result">
+      <canvas id="result"></canvas>
+      <div class="stats">
+        <div>Аномальных пикселей: <span id="anom">—</span></div>
+        <div>Достоверность: <span id="conf">—</span></div>
+        <div>Последний чистый снимок: <span id="last">—</span></div>
+        <div>Вердикт: <span id="verdict">—</span></div>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
