@@ -1,0 +1,33 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Copy web assets
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp -r index.html styles.css manifest.json sw.js src worker android/app/src/main/assets/www/ 2>/dev/null || true
+          mkdir -p android/app/src/main/assets/www/src
+          cp -r src/* android/app/src/main/assets/www/src/
+      - name: Build APK
+        uses: gradle/gradle-build-action@v3
+        with:
+          arguments: assembleDebug
+          build-root-directory: android
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: android/app/build/outputs/apk/debug/*.apk
