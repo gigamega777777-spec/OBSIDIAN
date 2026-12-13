@@ -67,6 +67,9 @@ async function run() {
   }
 }
 
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
 window.addEventListener("DOMContentLoaded", () => {
   initMap();
   const btn = document.getElementById("run");
