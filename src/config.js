@@ -6,7 +6,7 @@
  */
 export const Config = Object.freeze({
   /** Адрес Cloudflare Worker (заполнить после деплоя). */
-  workerUrl: "https://REPLACE-ME.workers.dev",
+  workerUrl: "https://obsidian.anonim6767.workers.dev",
 
   /** Размер участка: 1 км = 100 пикселей при 10 м/пикс. */
   pixelsPerKm: 100,
